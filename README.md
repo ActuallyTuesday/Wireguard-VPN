@@ -77,7 +77,7 @@ To verify the server IP addresses, I used "hostname -I"
 
 To make sure UDP listening port was active I used "sudo ss -lunp | grep 51820"
 
-To capture network traffic I used "sudo tcpdump -ni any udp port 51820". This was done while I was struggling to have any connection between windows and Ubuntu. I wanted to see if Ubuntu was having problems pinging Windows like Windows did for Ubuntu.
+To capture network traffic I used "sudo tcpdump -ni any udp port 51820". This tcpdump was to capture incoming UDP traffic on port 51820 and verify that WireGuard handshake packets were reaching the Ubuntu virtual machine through VirtualBox NAT port forwarding.
 
 To verify the VPN handshake I used "sudo wg show wg0" after I added the rule to allow UDP Port 51820.
 
