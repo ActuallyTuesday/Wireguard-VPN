@@ -25,6 +25,8 @@ This project is about deploying a WireGuard VPN server on Ubuntu Linux and confi
 
 All this is essential so that Windows connects to the Ubuntu VM through VirtualBox NAT port forwarding.
 
+### Network Diagram
+<img width="579" height="242" alt="image" src="https://github.com/user-attachments/assets/10a2e922-5a0d-4134-8bae-40d216013c63" />
 
 
 # Implementation
