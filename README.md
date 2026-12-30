@@ -138,7 +138,7 @@ VirtualBox networking and virtualization
 
 Windows and Linux networking
 
-# How I plan to improve upon it in the future
+# Future Improvements
 This is the start of what I intend to be the creation of my homelab. I plan to use this and learn more and build upon this in the future though(but not limited to):
 
 Configuring remote VPN access from an external network.
