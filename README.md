@@ -2,7 +2,7 @@
 Configured an Ubuntu WireGuard VPN server and Windows 11 client using VirtualBox NAT networking.
 
 # Overview
-This project is about deploying a WireGuard VPN server on Ubuntu Linux and configuring a Windows 11 laptop as a VPN client. My goal here was to make an encrypted connection between two operating systems, configure firewall permissions, troubleshoot connectivity issues, and verify successful VPN communication.
+This project is about deploying a WireGuard VPN server on Ubuntu Linux and configuring a Windows 11 laptop as a VPN client. My goal here was to make an encrypted connection between two operating systems, configure firewall permissions, troubleshoot connectivity issues, and verify successful VPN communication. Just to let other know, my project is project is so I can demonstrate a local VPN connection between a Windows 11 host and an Ubuntu virtual machine using VirtualBox NAT port forwarding. The VPN was tested locally and was not configured for remote access over the public internet.
 
 # In this lab environment I used the following: 
 Host Operating System anda VPN Client, both of which are on Windows 11
