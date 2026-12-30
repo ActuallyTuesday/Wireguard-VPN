@@ -2,10 +2,10 @@
 Configured an Ubuntu WireGuard VPN server and Windows 11 client using VirtualBox NAT networking.
 
 # Overview
-This project is about deploying a WireGuard VPN server on Ubuntu Linux and configuring a Windows 11 laptop as a VPN client. My goal here was to make an encrypted connection between two operating systems, configure firewall permissions, troubleshoot connectivity issues, and verify successful VPN communication. Just to let other know, my project is project is so I can demonstrate a local VPN connection between a Windows 11 host and an Ubuntu virtual machine using VirtualBox NAT port forwarding. The VPN was tested locally and was not configured for remote access over the public internet.
+This project is about deploying a WireGuard VPN server on Ubuntu Linux and configuring a Windows 11 laptop as a VPN client. My goal here was to make an encrypted connection between two operating systems, configure firewall permissions, troubleshoot connectivity issues, and verify successful VPN communication. Just to let other know, this project is so I can demonstrate a local VPN connection between a Windows 11 host and an Ubuntu virtual machine using VirtualBox NAT port forwarding. The VPN was tested locally and was not configured for remote access over the public internet.
 
 # In this lab environment I used the following: 
-Host Operating System anda VPN Client, both of which are on Windows 11
+Host Operating System and VPN Client, both of which are on Windows 11
 
 Virtualization software with Oracle VirtualBox
 
@@ -17,11 +17,11 @@ Configuring the network with VirtualBox NAT with UDP port forwarding
 
 To create the network structure I used the following network addresses:
 
-For the Ubuntu VPN interface, it had an IP address of 10.0.2.15 to serve as the VirtualBox NAT address.
+For the Ubuntu VM's VirtualBox NAT network address, it had an IP address of 10.0.2.15.
 
-Ubuntu VPN Interface had an IP address of 10.8.0.1 to serve as the VPN server address
+Ubuntu VPN Interface had an IP address of 10.8.0.1 to serve as the VPN server address/WireGuard interface address.
 
-My windows VPN client had an IP adress of 10.8.0.2 to work as the VPN client address.
+My windows VPN client had an IP address of 10.8.0.2 to work as the VPN client address.
 
 And finally WireGuard Port used UDP Port 51820 for VPN communication.
 
@@ -61,7 +61,7 @@ I had to configure VirtualBox NAT port forwarding to allow Windows to communicat
 <img width="316" height="200" alt="image" src="https://github.com/user-attachments/assets/8f0262d4-de46-4609-852c-71d09ef53d90" />
 
 # Firewall Configuration
-Ubuntu's UFW firewall was blocking incoming connections at first because its default incoming policy was set to deny. To fix this I added a firewall rule allowing WireGuard traffic from the VirtualBox NAT gateway whit the code "sudo ufw allow from 10.0.2.2 to any port 51820 proto udp" then I verified the configuration of the firewall with "sudo ufw status verbose".
+Ubuntu's UFW firewall was blocking incoming connections at first because its default incoming policy was set to deny. To fix this I added a firewall rule allowing WireGuard traffic from the VirtualBox NAT gateway with the command "sudo ufw allow from 10.0.2.2 to any port 51820 proto udp" then I verified the configuration of the firewall with "sudo ufw status verbose".
 <img width="481" height="429" alt="image" src="https://github.com/user-attachments/assets/6d2903e8-0408-42d8-9509-fcb3ec5e6b9a" />
 
 <img width="349" height="262" alt="image" src="https://github.com/user-attachments/assets/c5a9def2-05a6-4355-9d4d-d1aeba7bef36" />
@@ -116,7 +116,7 @@ What I didn't know at the start was that UFW was configured to deny incoming con
 
 To fix this I had to add a firewall rule allowing incoming UDP traffic on port 51820 from the VirtualBox NAT gateway.
 
-To confirmed that this worked I used "sudo wg show wg0" which show that Ubuntu successfully established a WireGuard handshake afterward.
+To confirm that this worked I used "sudo wg show wg0" which showed that Ubuntu successfully established a WireGuard handshake afterward.
 
 # What I learned from this
 I learned a lot from this, including but not limited to:
