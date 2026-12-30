@@ -109,3 +109,41 @@ To fix this I had to add a firewall rule allowing incoming UDP traffic on port 5
 
 To confirmed that this worked I used "sudo wg show wg0" which show that Ubuntu successfully established a WireGuard handshake afterward.
 
+# What I learned from this
+I learned a lot from this, including but not limited to:
+Linux system administration
+
+VPN deployment and configuration
+
+WireGuard VPN technology
+
+Public-key authentication
+
+Firewall configuration and management
+
+Network troubleshooting
+
+Packet capture and traffic analysis
+
+VirtualBox networking and virtualization
+
+Windows and Linux networking
+
+# How I plan to improve upon it in the future
+This is the start of what I intend to be the creation of my homelab. I plan to use this and learn more and build upon this in the future though(but not limited to):
+
+Configuring remote VPN access from an external network.
+
+Adding additional VPN clients.
+
+Implement network monitoring and logging.
+
+Expand the environment into a larger cybersecurity home lab.
+
+Adding Network-Level Security (DNS Filtering)
+
+Implementing Host Hardening & Intrusion Prevention
+
+Building Visibility and Monitoring (SOC Skills)
+
+I could also automate deployment with Infrastructure-as-Code (IaC)
