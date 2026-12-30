@@ -96,13 +96,13 @@ Finally a successful WireGuard handshake confirmed that the Windows client and U
 # Troubleshooting
 While I was creating my VPN, I did run into a few problems.
 
-Problem 1: WireGuard interface unavailable after reboot
+### Problem 1: WireGuard interface unavailable after reboot
 
 The Ubuntu WireGuard interface was not automatically active after restarting the virtual machine.
 
 I fixed this by manually starting the interface using "sudo wg-quick up wg0".
 
-Problem 2: Windows could not communicate with Ubuntu
+### Problem 2: Windows could not communicate with Ubuntu
 
 Windows at first was experiencing connection failures.
 
@@ -110,7 +110,7 @@ To see what was the problem, I used tcpdump to see whether UDP packets were reac
 
 I made sure that VirtualBox NAT port forwarding was functioning.
 
-Problem 3: Ubuntu firewall blocking VPN traffic
+### Problem 3: Ubuntu firewall blocking VPN traffic
 
 What I didn't know at the start was that UFW was configured to deny incoming connections by default.
 
