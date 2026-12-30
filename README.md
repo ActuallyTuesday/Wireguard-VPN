@@ -64,6 +64,7 @@ I had to configure VirtualBox NAT port forwarding to allow Windows to communicat
 
 # Firewall Configuration
 Ubuntu's UFW firewall was blocking incoming connections at first because its default incoming policy was set to deny. To fix this I added a firewall rule allowing WireGuard traffic from the VirtualBox NAT gateway with the command "sudo ufw allow from 10.0.2.2 to any port 51820 proto udp" then I verified the configuration of the firewall with "sudo ufw status verbose".
+
 <img width="481" height="429" alt="image" src="https://github.com/user-attachments/assets/6d2903e8-0408-42d8-9509-fcb3ec5e6b9a" />
 
 <img width="349" height="262" alt="image" src="https://github.com/user-attachments/assets/c5a9def2-05a6-4355-9d4d-d1aeba7bef36" />
