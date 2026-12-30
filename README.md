@@ -4,28 +4,28 @@ Configured an Ubuntu WireGuard VPN server and Windows 11 client using VirtualBox
 # Overview
 This project is about deploying a WireGuard VPN server on Ubuntu Linux and configuring a Windows 11 laptop as a VPN client. My goal here was to make an encrypted connection between two operating systems, configure firewall permissions, troubleshoot connectivity issues, and verify successful VPN communication. Just to let other know, this project is so I can demonstrate a local VPN connection between a Windows 11 host and an Ubuntu virtual machine using VirtualBox NAT port forwarding. The VPN was tested locally and was not configured for remote access over the public internet.
 
-# In this lab environment I used the following: 
-Host Operating System and VPN Client, both of which are on Windows 11
+# Lab Environment: 
+| Component | Configuration |
+|---|---|
+| Host Operating System | Windows 11 |
+| Virtualization Software | Oracle VirtualBox |
+| VPN Server | Ubuntu Linux |
+| VPN Software | WireGuard |
+| VPN Client | Windows 11 |
+| Network Configuration | VirtualBox NAT with UDP port forwarding |
 
-Virtualization software with Oracle VirtualBox
+### Network Addresses
 
-VPN server being hosted on Ubuntu Linux
-
-VPN software provided by WireGuard
-
-Configuring the network with VirtualBox NAT with UDP port forwarding
-
-To create the network structure I used the following network addresses:
-
-For the Ubuntu VM's VirtualBox NAT network address, it had an IP address of 10.0.2.15.
-
-Ubuntu VPN Interface had an IP address of 10.8.0.1 to serve as the VPN server address/WireGuard interface address.
-
-My windows VPN client had an IP address of 10.8.0.2 to work as the VPN client address.
-
-And finally WireGuard Port used UDP Port 51820 for VPN communication.
+| Device | IP Address | Purpose |
+|---|---|---|
+| Ubuntu VM | 10.0.2.15 | VirtualBox NAT address |
+| Ubuntu VPN Interface | 10.8.0.1 | VPN server |
+| Windows VPN Client | 10.8.0.2 | VPN client |
+| WireGuard Port | UDP 51820 | VPN communication |
 
 All this is essential so that Windows connects to the Ubuntu VM through VirtualBox NAT port forwarding.
+
+
 
 # Implementation
 Installing WireGuard on Ubuntu was pretty simple. Used code "sudo apt install wireguard -y" to do so and to create the configuration directory "sudo mkdir -p /etc/wireguard" was used.
