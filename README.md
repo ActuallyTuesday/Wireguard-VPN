@@ -27,15 +27,22 @@ WireGuard uses public-key cryptography to authenticate VPN peers and establish e
 
 # Ubuntu VPN Server Configuration
 Configured the Ubuntu server with:
+
 VPN address: 10.8.0.1/24
+
 Listening port: UDP 51820
+
 Windows client address: 10.8.0.2/32
 
 # Windows VPN Client Configuration
 I installed the official WireGuard Windows application and created a client tunnel. Then I configured the Windows client with:
+
 VPN address: 10.8.0.2/32
+
 Ubuntu server public key
+
 Server endpoint: 127.0.0.1:51820
+
 Allowed IP: 10.8.0.1/32
 
 <img width="477" height="288" alt="image" src="https://github.com/user-attachments/assets/435fd7cb-bd4e-4b33-8628-4476329e4fb5" />
