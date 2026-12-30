@@ -62,5 +62,50 @@ Ubuntu's UFW firewall was blocking incoming connections at first because its def
 # Testing and Verification
 I had to use several commands and tools in order to ensure connectivity:
 
+To verify the WireGuard Interface, I used "sudo wg show wg0"
 
-<img width="308" height="124" alt="image" src="https://github.com/user-attachments/assets/7ef541af-9f69-40ad-924e-020b9875ca96" />
+To verify the server IP addresses, I used "hostname -I"
+
+To make sure UDP listening port was active I used "sudo ss -lunp | grep 51820"
+
+To capture network traffic I used "sudo tcpdump -ni any udp port 51820". This was done while I was struggling to have any connection between windows and Ubuntu. I wanted to see if Ubuntu was having problems pinging Windows like Windows did for Ubuntu.
+
+To verify the VPN handshake I used "sudo wg show wg0" after I added the rule to allow UDP Port 51820.
+
+Finally to test client connectivity, I pinged 10.8.0.1 on Windows to make sure the connection was both ways.
+
+Finally a successful WireGuard handshake confirmed that the Windows client and Ubuntu server authenticated each other. The successful ping responses confirmed communication through the VPN tunnel.
+
+<img width="509" height="325" alt="image" src="https://github.com/user-attachments/assets/d0c01089-8d3f-4ba2-b503-5a185915f680" />
+
+<img width="432" height="99" alt="image" src="https://github.com/user-attachments/assets/7f37c307-d0a7-4738-9807-81bea8d673da" />
+
+<img width="307" height="127" alt="image" src="https://github.com/user-attachments/assets/12ac68a7-280e-454b-80ea-777da9392651" />
+
+<img width="407" height="350" alt="image" src="https://github.com/user-attachments/assets/0cfac396-c88d-4c4d-b09c-84a503a5b734" />
+
+# Troubleshooting
+While I was creating my VPN, I did run into a few problems.
+
+Problem 1: WireGuard interface unavailable after reboot
+
+The Ubuntu WireGuard interface was not automatically active after restarting the virtual machine.
+
+I fixed this by manually starting the interface using "sudo wg-quick up wg0".
+
+Problem 2: Windows could not communicate with Ubuntu
+
+Windows at first was experiencing connection failures.
+
+To see what was the problem, I used tcpdump to see whether UDP packets were reaching the Ubuntu virtual machine.
+
+I made sure that VirtualBox NAT port forwarding was functioning.
+
+Problem 3: Ubuntu firewall blocking VPN traffic
+
+What I didn't know at the start was that UFW was configured to deny incoming connections by default.
+
+To fix this I had to add a firewall rule allowing incoming UDP traffic on port 51820 from the VirtualBox NAT gateway.
+
+To confirmed that this worked I used "sudo wg show wg0" which show that Ubuntu successfully established a WireGuard handshake afterward.
+
