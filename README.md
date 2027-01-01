@@ -2,7 +2,14 @@
 Configured an Ubuntu WireGuard VPN server and Windows 11 client using VirtualBox NAT networking.
 
 # Overview
-This project is about deploying a WireGuard VPN server on Ubuntu Linux and configuring a Windows 11 laptop as a VPN client. My goal here was to make an encrypted connection between two operating systems, configure firewall permissions, troubleshoot connectivity issues, and verify successful VPN communication. Just to let other know, this project is so I can demonstrate a local VPN connection between a Windows 11 host and an Ubuntu virtual machine using VirtualBox NAT port forwarding. The VPN was tested locally and was not configured for remote access over the public internet.
+This project is about deploying a WireGuard VPN server on Ubuntu Linux and configuring a Windows 11 laptop as a VPN client. My goal here was to make an encrypted connection between two operating systems, configure firewall permissions, troubleshoot connectivity issues, and verify successful VPN communication. 
+
+Disclaimer: Just to let others know, this project is so I can demonstrate a local VPN connection between a Windows 11 host and an Ubuntu virtual machine using VirtualBox NAT port forwarding. The VPN was tested locally and was not configured for remote access over the public internet.
+
+### Why WireGuard?
+I chose WireGuard because it provides encrypted VPN communication with a relatively simple configuration and a public-key-based authentication model. Its straightforward peer configuration is what appealed to me for building and troubleshooting a small VPN environment.
+
+OpenVPN was also a choice but it has a bigger codebase and is slower. WireGuard being smaller makes it easier to secure and reconnect.
 
 # Lab Environment: 
 | Component | Configuration |
@@ -28,7 +35,7 @@ All this is essential so that Windows connects to the Ubuntu VM through VirtualB
 ### Network Diagram
 <img width="579" height="242" alt="image" src="https://github.com/user-attachments/assets/10a2e922-5a0d-4134-8bae-40d216013c63" />
 
-
+    
 # Implementation
 Installing WireGuard on Ubuntu was pretty simple. Used code "sudo apt install wireguard -y" to do so and to create the configuration directory "sudo mkdir -p /etc/wireguard" was used.
 
