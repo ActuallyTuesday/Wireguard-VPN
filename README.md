@@ -11,6 +11,21 @@ I chose WireGuard because it provides encrypted VPN communication with a relativ
 
 OpenVPN was also a choice but it has a bigger codebase and is slower. WireGuard being smaller makes it easier to secure and reconnect.
 
+# Key Management
+WireGuard uses public/private key pairs to authenticate VPN peers.
+
+For this project:
+
+Generated separate key pairs for the Ubuntu server and Windows client.
+
+Configured each peer with the other system's public key.
+
+Kept private keys in their respective local configurations.
+
+Used AllowedIPs to specify the VPN addresses each peer was permitted to communicate with.
+
+Private keys are not included in this repository.
+
 # Lab Environment: 
 | Component | Configuration |
 |---|---|
