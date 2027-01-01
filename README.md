@@ -96,19 +96,19 @@ Ubuntu's UFW firewall was blocking incoming connections at first because its def
 # Testing and Verification
 I had to use several commands and tools in order to ensure connectivity:
 
-To verify the WireGuard Interface, I used "sudo wg show wg0"
+| Test | Command | Result |
+|---|---|---|
+| Verify WireGuard interface | `sudo wg show wg0` | Successful |
+| Verify server IP addresses | `hostname -I` | Successful |
+| Verify UDP listening port | `sudo ss -lunp \| grep 51820` | Successful |
+| Capture incoming UDP traffic | `sudo tcpdump -ni any udp port 51820` | Packets observed |
+| Verify VPN handshake | `sudo wg show wg0` | Successful |
+| Test client connectivity | `ping 10.8.0.1` | Successful |
 
-To verify the server IP addresses, I used "hostname -I"
+A successful WireGuard handshake confirmed that the Windows client and Ubuntu server authenticated each other.
 
-To make sure UDP listening port was active I used "sudo ss -lunp | grep 51820"
+Successful ping responses confirmed communication through the VPN tunnel.
 
-To capture network traffic I used "sudo tcpdump -ni any udp port 51820". This tcpdump was to capture incoming UDP traffic on port 51820 and verify that WireGuard handshake packets were reaching the Ubuntu virtual machine through VirtualBox NAT port forwarding.
-
-To verify the VPN handshake I used "sudo wg show wg0" after I added the rule to allow UDP Port 51820.
-
-Finally to test client connectivity, I pinged 10.8.0.1 on Windows to make sure the connection was both ways.
-
-Finally a successful WireGuard handshake confirmed that the Windows client and Ubuntu server authenticated each other. The successful ping responses confirmed communication through the VPN tunnel.
 
 <img width="509" height="325" alt="image" src="https://github.com/user-attachments/assets/d0c01089-8d3f-4ba2-b503-5a185915f680" />
 
