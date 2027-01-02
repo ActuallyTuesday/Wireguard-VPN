@@ -52,7 +52,7 @@ All this is essential so that Windows connects to the Ubuntu VM through VirtualB
 
     
 # Implementation
-Installing WireGuard on Ubuntu was pretty simple. Used code "sudo apt install wireguard -y" to do so and to create the configuration directory "sudo mkdir -p /etc/wireguard" was used.
+Installing WireGuard on Ubuntu was pretty simple. Used command `sudo apt install wireguard -y` to do so and to create the configuration directory `sudo mkdir -p /etc/wireguard` was used.
 
 # Public and Private Key Generation
 Created the separate public/private key pairs for the Ubuntu server and Windows client.
@@ -85,7 +85,7 @@ I had to configure VirtualBox NAT port forwarding to allow Windows to communicat
 <img width="316" height="200" alt="image" src="https://github.com/user-attachments/assets/8f0262d4-de46-4609-852c-71d09ef53d90" />
 
 # Firewall Configuration
-Ubuntu's UFW firewall was blocking incoming connections at first because its default incoming policy was set to deny. To fix this I added a firewall rule allowing WireGuard traffic from the VirtualBox NAT gateway with the command "sudo ufw allow from 10.0.2.2 to any port 51820 proto udp" then I verified the configuration of the firewall with "sudo ufw status verbose".
+Ubuntu's UFW firewall was blocking incoming connections at first because its default incoming policy was set to deny. To fix this I added a firewall rule allowing WireGuard traffic from the VirtualBox NAT gateway with the command `sudo ufw allow from 10.0.2.2 to any port 51820 proto udp` then I verified the configuration of the firewall with `sudo ufw status verbose`.
 
 <img width="481" height="429" alt="image" src="https://github.com/user-attachments/assets/6d2903e8-0408-42d8-9509-fcb3ec5e6b9a" />
 
@@ -125,7 +125,9 @@ While I was creating my VPN, I did run into a few problems.
 
 The Ubuntu WireGuard interface was not automatically active after restarting the virtual machine.
 
-I fixed this by manually starting the interface using "sudo wg-quick up wg0".
+I fixed this by manually starting the interface using `sudo wg-quick up wg0`.
+
+I later ran `sudo systemctl enable wg-quick@wg0` so that WireGuard automatically boots up when ever I start up my Ubuntu vm.
 
 ### Problem 2: Windows could not communicate with Ubuntu
 
@@ -141,7 +143,7 @@ What I didn't know at the start was that UFW was configured to deny incoming con
 
 To fix this I had to add a firewall rule allowing incoming UDP traffic on port 51820 from the VirtualBox NAT gateway.
 
-To confirm that this worked I used "sudo wg show wg0" which showed that Ubuntu successfully established a WireGuard handshake afterward.
+To confirm that this worked I used `sudo wg show wg0` which showed that Ubuntu successfully established a WireGuard handshake afterward.
 
 # What I learned from this
 I learned a lot from this, including but not limited to:
